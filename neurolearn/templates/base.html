@@ -1,0 +1,76 @@
+{% from "_macros.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NeuroLearn AI: an adaptive learning platform inspired by neuroscience, by BDTG FutureLab.">
+  <title>{% block title %}NeuroLearn AI{% endblock %} · NeuroLearn AI</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg nl-nav sticky-top" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='img/neurolearn-mark.svg') }}" alt="" width="34" height="34">
+      <span>NeuroLearn <span class="brand-ai">AI</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      {% set ep = request.endpoint or '' %}
+      <ul class="navbar-nav me-auto ms-lg-3 gap-lg-1">
+        {% if current_user %}
+        <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'main.dashboard' }}" href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ep in ('main.subjects','main.subject_detail','main.topic_page','main.quiz','main.results') }}" href="{{ url_for('main.subjects') }}">Learn</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'main.analytics' }}" href="{{ url_for('main.analytics') }}">Analytics</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'main.revision' }}" href="{{ url_for('main.revision') }}">Revision{% if due_count %}<span class="nav-badge">{{ due_count }}</span>{% endif %}</a></li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.index') }}#how">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.about') }}">About</a></li>
+        {% endif %}
+      </ul>
+      <div class="d-flex align-items-lg-center gap-2 flex-column flex-lg-row mt-3 mt-lg-0">
+        {% if current_user %}
+          <a class="user-pill text-decoration-none" href="{{ url_for('main.profile') }}"><span class="avatar">{{ current_user['name'][0]|upper }}</span><span>{{ current_user['name'].split()[0] }}</span></a>
+          <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-light-outline btn-sm" type="submit">Sign out</button>
+          </form>
+        {% else %}
+          <a class="btn btn-light-outline btn-sm" href="{{ url_for('auth.login') }}">Sign in</a>
+          <a class="btn btn-success btn-sm" href="{{ url_for('auth.register') }}">Get started</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="container flash-wrap">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+      {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="nl-footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-center">
+    <div class="bdtg"><img src="{{ url_for('static', filename='img/bdtg-mark.svg') }}" alt="" width="30" height="30"><span>BDTG FutureLab</span></div>
+    <div>NeuroLearn AI · NeuroTech with the North 2026 hackathon entry. An educational platform inspired by learning science. It does not measure brain activity or diagnose any condition.</div>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+{% block vendor_scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

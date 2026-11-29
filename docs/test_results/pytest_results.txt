@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/NeuroLearn_AI
+plugins: platformdirs-4.13.0
+collecting ... collected 40 items
+
+tests/test_adaptive.py::test_single_attempt_bands_follow_score PASSED    [  2%]
+tests/test_adaptive.py::test_known_values PASSED                         [  5%]
+tests/test_adaptive.py::test_mastery_increases_with_accuracy PASSED      [  7%]
+tests/test_adaptive.py::test_recent_accuracy_weights_newest_attempt_most PASSED [ 10%]
+tests/test_adaptive.py::test_consistency_values PASSED                   [ 12%]
+tests/test_adaptive.py::test_steady_improvement_or_decline_is_not_inconsistency PASSED [ 15%]
+tests/test_adaptive.py::test_trend_direction PASSED                      [ 17%]
+tests/test_adaptive.py::test_improving_student_scores_higher_than_declining_one PASSED [ 20%]
+tests/test_adaptive.py::test_mastery_always_within_bounds PASSED         [ 22%]
+tests/test_adaptive.py::test_requires_at_least_one_attempt PASSED        [ 25%]
+tests/test_adaptive.py::test_revision_interval_depends_on_band_and_trend PASSED [ 27%]
+tests/test_adaptive.py::test_retention_curve PASSED                      [ 30%]
+tests/test_adaptive.py::test_question_mix_adapts_to_band PASSED          [ 32%]
+tests/test_adaptive.py::test_selected_questions_are_ordered_easy_to_hard_and_unique PASSED [ 35%]
+tests/test_adaptive.py::test_recommendations_differ_by_performance PASSED [ 37%]
+tests/test_adaptive.py::test_trend_warnings_appear_only_with_evidence PASSED [ 40%]
+tests/test_app.py::test_public_pages_load PASSED                         [ 42%]
+tests/test_app.py::test_protected_pages_redirect_to_login PASSED         [ 45%]
+tests/test_app.py::test_registration_validation PASSED                   [ 47%]
+tests/test_app.py::test_registration_login_logout_flow PASSED            [ 50%]
+tests/test_app.py::test_duplicate_email_rejected PASSED                  [ 52%]
+tests/test_app.py::test_passwords_are_hashed PASSED                      [ 55%]
+tests/test_app.py::test_wrong_password_and_unknown_user_give_same_message PASSED [ 57%]
+tests/test_app.py::test_login_throttling_after_repeated_failures PASSED  [ 60%]
+tests/test_app.py::test_csrf_required_on_post PASSED                     [ 62%]
+tests/test_app.py::test_open_redirect_is_blocked PASSED                  [ 65%]
+tests/test_app.py::test_security_headers_present PASSED                  [ 67%]
+tests/test_app.py::test_content_loaded PASSED                            [ 70%]
+tests/test_app.py::test_quiz_page_does_not_leak_answers PASSED           [ 72%]
+tests/test_app.py::test_full_learning_workflow PASSED                    [ 75%]
+tests/test_app.py::test_different_results_produce_different_recommendations PASSED [ 77%]
+tests/test_app.py::test_repeat_attempts_update_mastery_and_revision PASSED [ 80%]
+tests/test_app.py::test_adaptive_quiz_difficulty_changes_with_mastery PASSED [ 82%]
+tests/test_app.py::test_unanswered_and_tampered_answers_count_as_wrong PASSED [ 85%]
+tests/test_app.py::test_cannot_submit_twice PASSED                       [ 87%]
+tests/test_app.py::test_students_cannot_open_each_others_attempts PASSED [ 90%]
+tests/test_app.py::test_analytics_api_returns_real_results PASSED        [ 92%]
+tests/test_app.py::test_data_persists_across_app_restarts PASSED         [ 95%]
+tests/test_app.py::test_profile_name_and_password_change PASSED          [ 97%]
+tests/test_app.py::test_unknown_pages_and_ids_return_friendly_404 PASSED [100%]
+
+============================== 40 passed in 3.93s ==============================

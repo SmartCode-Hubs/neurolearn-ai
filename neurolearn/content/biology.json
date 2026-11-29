@@ -1,0 +1,324 @@
+{
+ "slug": "biology",
+ "name": "Biology",
+ "code": "BI",
+ "color": "#15803d",
+ "description": "Cells, photosynthesis and the human nervous system.",
+ "topics": [
+  {
+   "slug": "cell-structure",
+   "title": "Cell Structure and Function",
+   "summary": "Meet the organelles that keep a cell alive.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "The cell as the unit of life",
+     "body": "All living organisms are made of cells, the smallest units of life. Animal and plant cells are eukaryotic, which means their genetic material is enclosed in a nucleus. Bacterial cells are prokaryotic and have no nucleus.\nMost cells are too small to see without a microscope."
+    },
+    {
+     "title": "Organelles and their jobs",
+     "body": "The nucleus contains DNA and controls the cell's activities. Mitochondria release energy from glucose during respiration. Ribosomes make proteins. The cell membrane controls what enters and leaves the cell.\nThe cytoplasm is the jelly-like fluid in which many chemical reactions take place."
+    },
+    {
+     "title": "Plant and animal cells",
+     "body": "Plant cells have everything an animal cell has, plus three extra structures: a rigid cell wall made of cellulose for support, chloroplasts that contain chlorophyll for photosynthesis, and a large permanent vacuole filled with cell sap that keeps the cell firm."
+    }
+   ],
+   "recap": "Cells are the units of life. Nucleus = control and DNA; mitochondria = energy release; ribosomes = proteins; membrane = control of entry and exit. Plant cells also have a cell wall, chloroplasts and a large vacuole.",
+   "challenges": [
+    "Explain why muscle cells contain a large number of mitochondria.",
+    "Compare a plant leaf cell and a human cheek cell in a table with at least four similarities or differences."
+   ],
+   "questions": [
+    {
+     "q": "Which organelle contains the cell's DNA?",
+     "options": [
+      "Mitochondrion",
+      "Nucleus",
+      "Ribosome",
+      "Vacuole"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "The nucleus contains the cell's DNA and controls its activities."
+    },
+    {
+     "q": "What is the basic unit of life?",
+     "options": [
+      "Atom",
+      "Organ",
+      "Cell",
+      "Tissue"
+     ],
+     "answer": 2,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "All living organisms are made of cells, the smallest units of life."
+    },
+    {
+     "q": "Which organelle releases energy from glucose during respiration?",
+     "options": [
+      "Ribosome",
+      "Chloroplast",
+      "Mitochondrion",
+      "Cell wall"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Mitochondria are the site of aerobic respiration."
+    },
+    {
+     "q": "Which structure is found in plant cells but NOT in animal cells?",
+     "options": [
+      "Nucleus",
+      "Cell membrane",
+      "Chloroplast",
+      "Cytoplasm"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "Chloroplasts (like the cell wall and large vacuole) are found only in plant cells."
+    },
+    {
+     "q": "Bacterial cells are described as prokaryotic. What does this mean?",
+     "options": [
+      "They have no cell membrane",
+      "Their genetic material is not enclosed in a nucleus",
+      "They cannot reproduce",
+      "They contain chloroplasts"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 0,
+     "explanation": "Prokaryotic cells have no nucleus; their DNA is free in the cytoplasm."
+    },
+    {
+     "q": "A cell makes very large amounts of protein. Which organelle would you expect it to have in large numbers?",
+     "options": [
+      "Ribosomes",
+      "Chloroplasts",
+      "Cell walls",
+      "Vacuoles"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "Ribosomes are where proteins are made."
+    }
+   ]
+  },
+  {
+   "slug": "photosynthesis",
+   "title": "Photosynthesis",
+   "summary": "How plants turn light, water and carbon dioxide into food.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "What photosynthesis does",
+     "body": "Photosynthesis is the process by which green plants make glucose using light energy. It takes place in chloroplasts, which contain the green pigment chlorophyll that absorbs light.\nPhotosynthesis is the source of the food and most of the oxygen that living things depend on."
+    },
+    {
+     "title": "The equation",
+     "body": "Carbon dioxide and water, in the presence of light and chlorophyll, produce glucose and oxygen. In symbols: 6CO2 + 6H2O → C6H12O6 + 6O2.\nCarbon dioxide enters through the stomata in the leaves, water is absorbed by the roots, and oxygen leaves through the stomata."
+    },
+    {
+     "title": "Limiting factors",
+     "body": "The rate of photosynthesis can be limited by light intensity, carbon dioxide concentration and temperature. If one of these is in short supply, increasing the others will not increase the rate.\nVery high temperatures can denature the enzymes involved, so the rate falls sharply."
+    }
+   ],
+   "recap": "Plants make glucose in chloroplasts using light. Carbon dioxide + water → glucose + oxygen. The rate depends on light, carbon dioxide and temperature; the factor in shortest supply is the limiting factor.",
+   "challenges": [
+    "A grower adds extra lamps to a greenhouse but the plants do not grow faster. Suggest two limiting factors that might now be controlling the rate.",
+    "Describe an experiment using pondweed to investigate how light intensity affects the rate of photosynthesis."
+   ],
+   "questions": [
+    {
+     "q": "Which gas do plants take in for photosynthesis?",
+     "options": [
+      "Oxygen",
+      "Nitrogen",
+      "Carbon dioxide",
+      "Hydrogen"
+     ],
+     "answer": 2,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "Carbon dioxide is one of the raw materials of photosynthesis."
+    },
+    {
+     "q": "In which part of the cell does photosynthesis happen?",
+     "options": [
+      "Nucleus",
+      "Chloroplast",
+      "Mitochondrion",
+      "Ribosome"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "Chloroplasts contain chlorophyll and are the site of photosynthesis."
+    },
+    {
+     "q": "What are the products of photosynthesis?",
+     "options": [
+      "Carbon dioxide and water",
+      "Glucose and oxygen",
+      "Glucose and carbon dioxide",
+      "Oxygen and water only"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Photosynthesis produces glucose and oxygen."
+    },
+    {
+     "q": "Which pigment absorbs light for photosynthesis?",
+     "options": [
+      "Haemoglobin",
+      "Chlorophyll",
+      "Melanin",
+      "Keratin"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 0,
+     "explanation": "Chlorophyll is the green pigment that absorbs light energy."
+    },
+    {
+     "q": "Light intensity is increased but the rate of photosynthesis stays the same. What is the most likely explanation?",
+     "options": [
+      "Another factor such as carbon dioxide or temperature is limiting the rate",
+      "Chlorophyll has stopped absorbing light permanently",
+      "The plant has stopped needing glucose",
+      "Oxygen has become too abundant"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "When another factor is in short supply, it limits the rate no matter how much light is added."
+    },
+    {
+     "q": "Why does the rate of photosynthesis fall sharply at very high temperatures?",
+     "options": [
+      "Enzymes are denatured",
+      "Light cannot reach the leaf",
+      "Stomata produce more oxygen",
+      "Chlorophyll turns into glucose"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "Very high temperatures denature the enzymes needed for photosynthesis."
+    }
+   ]
+  },
+  {
+   "slug": "nervous-system",
+   "title": "The Human Nervous System",
+   "summary": "Neurons, synapses, reflexes and the brain.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Neurons",
+     "body": "The nervous system sends information around the body as electrical impulses carried by nerve cells called neurons. A neuron has a cell body, short branches called dendrites that receive signals, and a long axon that carries the impulse away.\nMany axons are wrapped in a fatty myelin sheath that speeds up transmission."
+    },
+    {
+     "title": "Synapses and reflexes",
+     "body": "Neurons do not touch. A tiny gap called a synapse separates them, and the signal crosses it as chemicals called neurotransmitters.\nA reflex action is a fast, automatic response that protects the body, such as pulling your hand away from a hot object. The pathway is: receptor → sensory neuron → relay neuron in the spinal cord → motor neuron → effector (a muscle or gland)."
+    },
+    {
+     "title": "The central nervous system",
+     "body": "The central nervous system (CNS) is the brain and spinal cord. The cerebrum handles thinking, memory and voluntary movement; the cerebellum coordinates balance and movement; the medulla controls automatic functions such as breathing and heart rate.\nLearning strengthens connections between neurons at synapses, which is one reason repeated practice improves recall."
+    }
+   ],
+   "recap": "Neurons carry electrical impulses: dendrites receive, axons send. Signals cross synapses using neurotransmitters. A reflex arc is receptor → sensory neuron → relay neuron → motor neuron → effector. The CNS is the brain and spinal cord.",
+   "challenges": [
+    "Trace the reflex arc for touching a hot pan, naming each part in order.",
+    "Explain, using the idea of synapses, why practising a skill repeatedly can make it easier to perform."
+   ],
+   "questions": [
+    {
+     "q": "What are nerve cells called?",
+     "options": [
+      "Neurons",
+      "Nephrons",
+      "Platelets",
+      "Alveoli"
+     ],
+     "answer": 0,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "Nerve cells are called neurons."
+    },
+    {
+     "q": "Which two organs make up the central nervous system?",
+     "options": [
+      "Brain and heart",
+      "Brain and spinal cord",
+      "Spinal cord and lungs",
+      "Brain and eyes"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 2,
+     "explanation": "The CNS consists of the brain and the spinal cord."
+    },
+    {
+     "q": "What is the gap between two neurons called?",
+     "options": [
+      "Axon",
+      "Synapse",
+      "Myelin",
+      "Dendrite"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "A synapse is the tiny gap that signals cross using neurotransmitters."
+    },
+    {
+     "q": "Which part of a neuron carries the impulse away from the cell body?",
+     "options": [
+      "Dendrite",
+      "Axon",
+      "Receptor",
+      "Synapse"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 0,
+     "explanation": "The axon carries impulses away from the cell body."
+    },
+    {
+     "q": "Which is the correct order of a reflex arc?",
+     "options": [
+      "Receptor → sensory neuron → relay neuron → motor neuron → effector",
+      "Receptor → motor neuron → relay neuron → sensory neuron → effector",
+      "Effector → relay neuron → sensory neuron → motor neuron → receptor",
+      "Sensory neuron → receptor → motor neuron → relay neuron → effector"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "A reflex arc runs receptor → sensory neuron → relay neuron → motor neuron → effector."
+    },
+    {
+     "q": "Which brain region controls automatic functions such as breathing rate?",
+     "options": [
+      "Cerebrum",
+      "Cerebellum",
+      "Medulla",
+      "Pituitary"
+     ],
+     "answer": 2,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "The medulla controls automatic functions such as breathing and heart rate."
+    }
+   ]
+  }
+ ]
+}

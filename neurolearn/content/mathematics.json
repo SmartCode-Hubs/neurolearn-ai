@@ -1,0 +1,324 @@
+{
+ "slug": "mathematics",
+ "name": "Mathematics",
+ "code": "MA",
+ "color": "#1d4ed8",
+ "description": "Core number and algebra skills: percentages, equations and probability.",
+ "topics": [
+  {
+   "slug": "percentages-ratios",
+   "title": "Percentages and Ratios",
+   "summary": "Understand parts of 100, discounts and sharing in a ratio.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "What a percentage means",
+     "body": "A percentage is a number expressed as a part of 100. The symbol % means 'per hundred', so 45% means 45 out of every 100, or 45/100 = 0.45.\nTo convert a fraction to a percentage, divide the top by the bottom and multiply by 100. For example, 3/5 = 0.6 = 60%."
+    },
+    {
+     "title": "Finding a percentage of an amount",
+     "body": "To find a percentage of an amount, convert the percentage to a decimal and multiply. 20% of 150 is 0.20 × 150 = 30.\nFor a discount, subtract the saving from the original price: a 15% discount on 200 saves 30, so the new price is 170. For a percentage increase, add instead of subtract."
+    },
+    {
+     "title": "Ratios and sharing",
+     "body": "A ratio compares quantities. If a class has 12 girls and 8 boys, the ratio of girls to boys is 12:8, which simplifies to 3:2 after dividing both numbers by 4.\nTo share an amount in a ratio, add the parts, divide the total by that sum to find one part, then multiply. Sharing 50 in the ratio 2:3 gives 5 parts, so one part is 10 and the shares are 20 and 30."
+    }
+   ],
+   "recap": "Percent means out of 100. Turn a percentage into a decimal by dividing by 100, then multiply by the amount. A ratio compares parts; simplify by dividing both sides by the same number. To share in a ratio: add the parts, find the value of one part, then multiply.",
+   "challenges": [
+    "A shop raises a price by 20% and then reduces the new price by 20%. Is the final price the same as the original? Explain using an original price of 100.",
+    "Share 840 between three people in the ratio 3:4:5 and check that the shares add up to 840."
+   ],
+   "questions": [
+    {
+     "q": "What is 25% written as a fraction in its simplest form?",
+     "options": [
+      "1/2",
+      "1/4",
+      "1/5",
+      "2/5"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "25% = 25/100, which simplifies to 1/4."
+    },
+    {
+     "q": "What is 10% of 250?",
+     "options": [
+      "2.5",
+      "25",
+      "100",
+      "10"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "10% = 0.10, and 0.10 × 250 = 25."
+    },
+    {
+     "q": "A jacket costing 200 is reduced by 15%. What is the sale price?",
+     "options": [
+      "30",
+      "185",
+      "170",
+      "215"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "15% of 200 is 30, so the sale price is 200 − 30 = 170."
+    },
+    {
+     "q": "Simplify the ratio 18:24.",
+     "options": [
+      "2:3",
+      "3:4",
+      "6:8",
+      "9:12"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "Divide both numbers by 6 to get 3:4. The ratios 6:8 and 9:12 are equivalent but not fully simplified."
+    },
+    {
+     "q": "Share 60 in the ratio 2:3:1. What is the largest share?",
+     "options": [
+      "20",
+      "30",
+      "10",
+      "36"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "There are 6 parts, so one part is 10. The largest share is 3 × 10 = 30."
+    },
+    {
+     "q": "After a 20% increase a price is 180. What was the original price?",
+     "options": [
+      "144",
+      "150",
+      "160",
+      "216"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "The original price × 1.2 = 180, so the original price is 180 ÷ 1.2 = 150."
+    }
+   ]
+  },
+  {
+   "slug": "linear-equations",
+   "title": "Solving Linear Equations",
+   "summary": "Use the balancing method to find an unknown value.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Variables and equations",
+     "body": "A variable is a letter, such as x, that stands for an unknown number. An equation states that two expressions are equal, for example x + 4 = 10.\nSolving the equation means finding the value of the variable that makes the statement true. Here x = 6, because 6 + 4 = 10."
+    },
+    {
+     "title": "The balancing method",
+     "body": "Whatever you do to one side of an equation you must also do to the other side, so that it stays balanced.\nTo solve 3x − 5 = 16, add 5 to both sides to get 3x = 21, then divide both sides by 3 to get x = 7. Undo addition and subtraction first, then undo multiplication and division."
+    },
+    {
+     "title": "Checking and word problems",
+     "body": "Check an answer by substituting it back into the original equation: 3(7) − 5 = 16 is true.\nTo solve a word problem, define a variable, write an equation, then solve it. 'A number doubled and increased by 3 gives 19' becomes 2x + 3 = 19, so 2x = 16 and x = 8."
+    }
+   ],
+   "recap": "Solve equations by keeping both sides balanced. Undo + and − first, then × and ÷. Always check by substituting your answer back into the original equation.",
+   "challenges": [
+    "Solve 5(x − 2) = 3x + 6 and check your answer.",
+    "Tunde is 4 years older than twice his sister's age. Together their ages total 25. Write an equation and find both ages."
+   ],
+   "questions": [
+    {
+     "q": "Solve x + 7 = 15.",
+     "options": [
+      "6",
+      "8",
+      "22",
+      "7"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "Subtract 7 from both sides: x = 8."
+    },
+    {
+     "q": "Which of these is an equation?",
+     "options": [
+      "3x + 2",
+      "x + 2 = 9",
+      "5 × 4",
+      "7 − y"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "An equation contains an equals sign linking two expressions."
+    },
+    {
+     "q": "Solve 3x − 5 = 16.",
+     "options": [
+      "x = 7",
+      "x = 11/3",
+      "x = 3",
+      "x = 21"
+     ],
+     "answer": 0,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Add 5 to get 3x = 21, then divide by 3 to get x = 7."
+    },
+    {
+     "q": "Solve x/4 + 2 = 6.",
+     "options": [
+      "x = 16",
+      "x = 1",
+      "x = 8",
+      "x = 32"
+     ],
+     "answer": 0,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Subtract 2 to get x/4 = 4, then multiply by 4 to get x = 16."
+    },
+    {
+     "q": "A number doubled and increased by 3 gives 19. What is the number?",
+     "options": [
+      "8",
+      "11",
+      "16",
+      "7"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "Write 2x + 3 = 19, so 2x = 16 and x = 8."
+    },
+    {
+     "q": "Solve 5(x − 2) = 3x + 6.",
+     "options": [
+      "x = 8",
+      "x = 2",
+      "x = 4",
+      "x = 6"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "Expand: 5x − 10 = 3x + 6. Then 2x = 16, so x = 8."
+    }
+   ]
+  },
+  {
+   "slug": "probability",
+   "title": "Introduction to Probability",
+   "summary": "Measure chance on a scale from 0 to 1.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Measuring chance",
+     "body": "Probability measures how likely an event is on a scale from 0 to 1. An impossible event has probability 0 and a certain event has probability 1.\nProbabilities can be written as fractions, decimals or percentages."
+    },
+    {
+     "title": "Equally likely outcomes",
+     "body": "When all outcomes are equally likely, probability = number of favourable outcomes ÷ total number of outcomes.\nA fair six-sided die has 6 outcomes, so the probability of rolling an even number (2, 4 or 6) is 3/6 = 1/2."
+    },
+    {
+     "title": "Complements and repeated events",
+     "body": "The probability that an event does not happen is 1 minus the probability that it does. If the chance of rain is 0.3, the chance of no rain is 0.7.\nFor two independent events, multiply the probabilities: the chance of two heads in two fair coin tosses is 1/2 × 1/2 = 1/4."
+    }
+   ],
+   "recap": "Probability = favourable outcomes ÷ total outcomes and always lies between 0 and 1. P(not A) = 1 − P(A). For independent events, multiply their probabilities.",
+   "challenges": [
+    "A bag has 3 red, 5 blue and 2 green counters. One counter is drawn at random. Find P(red), P(not blue) and P(red or green).",
+    "A fair coin is tossed three times. What is the probability of getting exactly two heads?"
+   ],
+   "questions": [
+    {
+     "q": "What is the probability of an impossible event?",
+     "options": [
+      "1",
+      "0",
+      "0.5",
+      "−1"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "An impossible event can never happen, so its probability is 0."
+    },
+    {
+     "q": "A fair die is rolled. What is the probability of rolling a 4?",
+     "options": [
+      "1/4",
+      "1/6",
+      "4/6",
+      "1/2"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "There is 1 favourable outcome out of 6 equally likely outcomes: 1/6."
+    },
+    {
+     "q": "A bag holds 3 red and 7 blue balls. What is the probability of picking a red ball?",
+     "options": [
+      "3/7",
+      "3/10",
+      "7/10",
+      "1/3"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "There are 3 red balls out of 10 balls in total: 3/10."
+    },
+    {
+     "q": "The probability that a bus is late is 0.15. What is the probability that it is not late?",
+     "options": [
+      "0.15",
+      "0.75",
+      "0.85",
+      "1.15"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "P(not late) = 1 − 0.15 = 0.85."
+    },
+    {
+     "q": "A fair coin is tossed twice. What is the probability of two tails?",
+     "options": [
+      "1/2",
+      "1/4",
+      "1/3",
+      "3/4"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "The tosses are independent: 1/2 × 1/2 = 1/4."
+    },
+    {
+     "q": "A fair die is rolled. What is the probability of a number greater than 4 or an odd number?",
+     "options": [
+      "1/2",
+      "2/3",
+      "5/6",
+      "1/3"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "The favourable outcomes are 1, 3, 5 and 6 (5 is counted once): 4/6 = 2/3."
+    }
+   ]
+  }
+ ]
+}

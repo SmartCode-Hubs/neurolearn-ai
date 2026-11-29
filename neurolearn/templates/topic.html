@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_macros.html" import subject_chip, band_badge, progress, icon, ring %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <div class="breadcrumb-lite mb-2"><a href="{{ url_for('main.subjects') }}">Subjects</a> / <a href="{{ url_for('main.subject_detail', slug=topic.subject_slug) }}">{{ topic.subject_name }}</a> / {{ topic.title }}</div>
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-3">{{ subject_chip(topic.subject_code) }}<div><h1>{{ topic.title }}</h1><p class="text-muted-2 mb-0">{{ topic.summary }} · about {{ topic.minutes }} minutes</p></div></div>
+    {{ band_badge(perf.band if perf else None) }}
+  </div>
+</div>
+<div class="container">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      {% for m in materials %}
+      <article class="nl-card mb-3">
+        <div class="small-caps mb-1">Part {{ loop.index }} of {{ materials|length }}</div>
+        <h2 class="h5 mb-3">{{ m.title }}</h2>
+        {% for p in m.body|paragraphs %}<p class="mb-2">{{ p }}</p>{% endfor %}
+      </article>
+      {% endfor %}
+
+      {% if perf and perf.band in ('foundation', 'developing') %}
+      <section class="nl-card mb-3" aria-labelledby="recap-h">
+        <div class="d-flex gap-3"><div class="rec-icon">{{ icon('book') }}</div><div>
+          <h2 class="h5" id="recap-h">Foundation recap</h2>
+          <p class="mb-0">{{ topic.recap }}</p></div></div>
+      </section>
+      {% endif %}
+      {% if perf and perf.band in ('proficient', 'mastered') %}
+      <section class="nl-card mb-3" aria-labelledby="chal-h">
+        <div class="d-flex gap-3"><div class="rec-icon">{{ icon('trophy') }}</div><div>
+          <h2 class="h5" id="chal-h">Advanced challenge exercises</h2>
+          <ol class="mb-0 ps-3">{% for c in challenges %}<li class="mb-2">{{ c }}</li>{% endfor %}</ol></div></div>
+      </section>
+      {% endif %}
+      <div class="d-flex justify-content-between mt-3">
+        {% if prev_t %}<a class="btn btn-outline-primary" href="{{ url_for('main.topic_page', topic_id=prev_t.id) }}">← {{ prev_t.title }}</a>{% else %}<span></span>{% endif %}
+        {% if next_t %}<a class="btn btn-outline-primary" href="{{ url_for('main.topic_page', topic_id=next_t.id) }}">{{ next_t.title }} →</a>{% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="nl-card mb-3 sticky-side">
+        <h2 class="h5">Ready to test yourself?</h2>
+        <p class="text-muted-2 small">The quiz has {{ config.QUIZ_LENGTH }} questions chosen from {{ question_count }} in the bank. Their difficulty mix adapts to your current level.</p>
+        {% if perf %}
+        <div class="d-flex align-items-center gap-3 mb-3">{{ ring(perf.mastery, perf.band, small=True) }}<div><div class="fw-semibold">{{ perf.mastery|round|int }}% mastery</div><div class="text-muted-2 small">{{ perf.attempts }} quiz{{ 'zes' if perf.attempts != 1 else '' }} completed</div></div></div>
+        {% endif %}
+        <form method="post" action="{{ url_for('main.quiz_start', topic_id=topic.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-success w-100" type="submit">{{ 'Resume quiz' if in_progress else ('Retake quiz' if perf else 'Take the quiz') }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

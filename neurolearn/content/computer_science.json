@@ -1,0 +1,324 @@
+{
+ "slug": "computer-science",
+ "name": "Computer Science",
+ "code": "CS",
+ "color": "#0f766e",
+ "description": "How computers represent data, how algorithms work and how to start programming.",
+ "topics": [
+  {
+   "slug": "binary-numbers",
+   "title": "The Binary Number System",
+   "summary": "See how computers store numbers using only 0 and 1.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Why computers use binary",
+     "body": "Computers store and process information using electronic switches that are either on or off. These two states are represented by the digits 1 and 0, so computers use the binary (base-2) number system.\nEach binary digit is called a bit, and eight bits make one byte."
+    },
+    {
+     "title": "Place values in binary",
+     "body": "In decimal, each place is worth ten times the one to its right. In binary, each place is worth two times the one to its right: 1, 2, 4, 8, 16, 32, 64, 128 from right to left.\nThe binary number 1011 is 8 + 0 + 2 + 1 = 11 in decimal."
+    },
+    {
+     "title": "Converting decimal to binary",
+     "body": "To convert a decimal number to binary, repeatedly divide by 2 and record the remainders, then read the remainders from bottom to top.\nFor 13: 13 ÷ 2 = 6 r1, 6 ÷ 2 = 3 r0, 3 ÷ 2 = 1 r1, 1 ÷ 2 = 0 r1. Reading upwards gives 1101. Check: 8 + 4 + 0 + 1 = 13."
+    }
+   ],
+   "recap": "Computers use bits (0 or 1). Binary place values double: 1, 2, 4, 8, 16... To read a binary number, add the place values that have a 1. To convert decimal to binary, divide by 2 repeatedly and read the remainders upwards.",
+   "challenges": [
+    "Convert 45 to binary and then convert your answer back to decimal to check it.",
+    "What is the largest decimal number that can be stored in one byte (8 bits)? Explain how you know."
+   ],
+   "questions": [
+    {
+     "q": "How many bits are in one byte?",
+     "options": [
+      "4",
+      "8",
+      "16",
+      "2"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "A byte is made of eight bits."
+    },
+    {
+     "q": "Which digits are used in the binary number system?",
+     "options": [
+      "0 and 1",
+      "0 to 7",
+      "1 and 2",
+      "0 to 9"
+     ],
+     "answer": 0,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "Binary is base 2, so only the digits 0 and 1 are used."
+    },
+    {
+     "q": "What is the decimal value of binary 1011?",
+     "options": [
+      "9",
+      "10",
+      "11",
+      "13"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "8 + 0 + 2 + 1 = 11."
+    },
+    {
+     "q": "What is decimal 13 in binary?",
+     "options": [
+      "1011",
+      "1101",
+      "1110",
+      "1001"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "13 = 8 + 4 + 1, which is 1101 in binary."
+    },
+    {
+     "q": "What is the decimal value of binary 10110?",
+     "options": [
+      "20",
+      "22",
+      "26",
+      "18"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "16 + 0 + 4 + 2 + 0 = 22."
+    },
+    {
+     "q": "What is the largest decimal number that can be stored in 4 bits?",
+     "options": [
+      "16",
+      "8",
+      "15",
+      "14"
+     ],
+     "answer": 2,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "The largest 4-bit number is 1111 = 8 + 4 + 2 + 1 = 15."
+    }
+   ]
+  },
+  {
+   "slug": "algorithms-pseudocode",
+   "title": "Algorithms and Pseudocode",
+   "summary": "Plan solutions as clear steps before writing code.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "What is an algorithm?",
+     "body": "An algorithm is a finite, ordered set of clear steps that solves a problem. A recipe is an everyday example.\nGood algorithms are unambiguous, produce a result and finish after a finite number of steps. Programmers plan the algorithm before writing a program."
+    },
+    {
+     "title": "Pseudocode and flowcharts",
+     "body": "Pseudocode describes an algorithm in structured, plain English without worrying about the syntax of a particular programming language.\nA flowchart shows the same steps as shapes: ovals for start and end, rectangles for processes, parallelograms for input and output, and diamonds for decisions with a yes/no branch."
+    },
+    {
+     "title": "Sequence, selection and iteration",
+     "body": "Every algorithm is built from three constructs. Sequence means steps run one after another. Selection means a decision chooses which steps run (IF ... THEN ... ELSE). Iteration means steps repeat (WHILE or FOR loops).\nExample: to find the larger of two numbers, input A and B, IF A > B THEN output A ELSE output B."
+    }
+   ],
+   "recap": "An algorithm is a finite list of clear steps. Pseudocode and flowcharts are used to plan algorithms. Remember the three constructs: sequence, selection (decisions) and iteration (loops).",
+   "challenges": [
+    "Write pseudocode that inputs five numbers and outputs their total and their average.",
+    "Describe a flowchart that asks for a password and allows only three attempts."
+   ],
+   "questions": [
+    {
+     "q": "What is an algorithm?",
+     "options": [
+      "A type of computer hardware",
+      "A step-by-step set of instructions to solve a problem",
+      "A programming language",
+      "A kind of error message"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "An algorithm is a finite, ordered set of clear steps that solves a problem."
+    },
+    {
+     "q": "Which flowchart shape represents a decision?",
+     "options": [
+      "Oval",
+      "Rectangle",
+      "Diamond",
+      "Parallelogram"
+     ],
+     "answer": 2,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "Decisions are drawn as diamonds with yes/no branches."
+    },
+    {
+     "q": "Which construct repeats a set of steps?",
+     "options": [
+      "Sequence",
+      "Selection",
+      "Iteration",
+      "Declaration"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "Iteration means repeating steps, for example with a loop."
+    },
+    {
+     "q": "What is pseudocode?",
+     "options": [
+      "Code that contains errors",
+      "A plain-language outline of an algorithm",
+      "Machine code",
+      "A type of compiler"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Pseudocode outlines an algorithm in structured plain language, independent of a specific programming language."
+    },
+    {
+     "q": "What is output? SET total = 0; FOR i = 1 TO 4: total = total + i; OUTPUT total",
+     "options": [
+      "4",
+      "10",
+      "6",
+      "24"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "total = 1 + 2 + 3 + 4 = 10."
+    },
+    {
+     "q": "What is output? SET x = 5; WHILE x < 20: x = x * 2; OUTPUT x",
+     "options": [
+      "10",
+      "20",
+      "40",
+      "15"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "x becomes 10, then 20. The condition x < 20 is then false, so 20 is output."
+    }
+   ]
+  },
+  {
+   "slug": "programming-fundamentals",
+   "title": "Programming Fundamentals",
+   "summary": "Variables, conditions and loops in Python-style code.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Variables and data types",
+     "body": "A variable is a named location in memory that stores a value. In Python, age = 16 creates a variable called age that holds the integer 16.\nCommon data types are int (whole numbers), float (decimals), str (text) and bool (True or False). The type decides what operations are possible: 3 + 4 gives 7, but '3' + '4' joins the text to give '34'."
+    },
+    {
+     "title": "Conditions",
+     "body": "Selection uses if, elif and else. Python checks each condition in order and runs the first block whose condition is true. Example: if mark >= 50: print('Pass') else: print('Fail').\nComparison operators include ==, !=, <, >, <= and >=. Note that = assigns a value, whereas == compares two values."
+    },
+    {
+     "title": "Loops",
+     "body": "A for loop repeats a fixed number of times, such as for i in range(3), which runs with i = 0, 1, 2.\nA while loop repeats while its condition remains true, so something inside the loop must eventually make the condition false, or it will run forever. Loops save us from writing the same code many times."
+    }
+   ],
+   "recap": "Variables store values and have types (int, float, str, bool). Use if / elif / else to choose. Use = to assign and == to compare. A for loop repeats a set number of times; a while loop repeats while a condition is true.",
+   "challenges": [
+    "Write a Python program that prints the multiplication table of 7 from 7 × 1 to 7 × 10 using a loop.",
+    "Write a program that asks for a mark from 0 to 100 and prints Distinction (70 or more), Merit (50 to 69) or Fail (below 50)."
+   ],
+   "questions": [
+    {
+     "q": "Which of these is a string value in Python?",
+     "options": [
+      "42",
+      "3.14",
+      "\"Hello\"",
+      "True"
+     ],
+     "answer": 2,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "Text inside quotation marks is a string (str)."
+    },
+    {
+     "q": "Which operator compares two values for equality in Python?",
+     "options": [
+      "=",
+      "==",
+      "=>",
+      "!="
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "== compares values; a single = assigns a value."
+    },
+    {
+     "q": "What numbers does range(3) produce in a for loop?",
+     "options": [
+      "1, 2, 3",
+      "0, 1, 2",
+      "0, 1, 2, 3",
+      "3 only"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "range(3) starts at 0 and stops before 3: 0, 1, 2."
+    },
+    {
+     "q": "x = 10; if x > 5: print('big') else: print('small'). What is printed?",
+     "options": [
+      "big",
+      "small",
+      "10",
+      "Nothing"
+     ],
+     "answer": 0,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "10 > 5 is true, so the first block runs and prints big."
+    },
+    {
+     "q": "What is total after this code? total = 0; for i in range(1, 4): total = total + i",
+     "options": [
+      "3",
+      "6",
+      "10",
+      "4"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "range(1, 4) gives 1, 2, 3, so total = 1 + 2 + 3 = 6."
+    },
+    {
+     "q": "What is the result of '3' + '4' in Python?",
+     "options": [
+      "7",
+      "34",
+      "Error",
+      "'7'"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 0,
+     "explanation": "Both values are strings, so + joins them to give '34'."
+    }
+   ]
+  }
+ ]
+}

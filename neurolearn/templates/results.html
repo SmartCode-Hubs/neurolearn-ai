@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band_badge, ring, progress, rec_list, icon, diff_dots %}
+{% block title %}Results: {{ topic.title }}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <div class="breadcrumb-lite mb-2"><a href="{{ url_for('main.subject_detail', slug=topic.subject_slug) }}">{{ topic.subject_name }}</a> / <a href="{{ url_for('main.topic_page', topic_id=topic.id) }}">{{ topic.title }}</a> / Results</div>
+  <h1>Quiz results</h1>
+</div>
+<div class="container">
+  <div class="row g-4 mb-4">
+    <div class="col-lg-7">
+      <div class="nl-card h-100">
+        <div class="row align-items-center g-4">
+          <div class="col-sm-4 text-center">{{ ring(attempt.accuracy * 100, attempt.band) }}<div class="small-caps mt-2">This quiz</div></div>
+          <div class="col-sm-8">
+            <div class="display-6 fw-bold text-dark">{{ attempt.correct }} / {{ attempt.total }} <span class="fs-5 text-muted-2 fw-semibold">correct</span></div>
+            <p class="text-muted-2 mb-2">{{ topic.title }} · attempt {{ attempt.attempt_number }}</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center">{{ band_badge(attempt.band) }}
+              {% if delta is not none %}<span class="small fw-semibold {{ 'text-success' if delta >= 0 else 'text-danger' }}">{{ '+' if delta >= 0 }}{{ delta }} mastery points since last quiz</span>{% endif %}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="nl-card h-100 d-flex align-items-center gap-4">
+        {{ ring(attempt.mastery, attempt.band) }}
+        <div><div class="small-caps">Topic mastery</div><div class="h3 mb-1">{{ attempt.mastery|round|int }}%</div><div class="text-muted-2 small">{{ band_label }}. Mastery blends recent accuracy, history, consistency and trend.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nl-card mb-4">
+    <h2 class="nl-card-title">How your mastery was calculated</h2>
+    <p class="text-muted-2 small">Every figure below comes from your stored quiz history for this topic.</p>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="component"><div class="small-caps">Recent accuracy</div><div class="val">{{ (attempt.recent_accuracy * 100)|round|int }}%</div><div class="hint">Newest attempts weigh most (60% of base)</div></div></div>
+      <div class="col-6 col-lg-3"><div class="component"><div class="small-caps">Historical accuracy</div><div class="val">{{ (attempt.historical_accuracy * 100)|round|int }}%</div><div class="hint">Average of all attempts (40% of base)</div></div></div>
+      <div class="col-6 col-lg-3"><div class="component"><div class="small-caps">Consistency</div><div class="val">{{ (attempt.consistency * 100)|round|int }}%</div><div class="hint">{{ 'Needs 2+ attempts for evidence' if attempt.attempt_number < 2 else 'How steady your recent scores are' }}</div></div></div>
+      <div class="col-6 col-lg-3"><div class="component"><div class="small-caps">Trend</div><div class="val">{{ '+' if attempt.trend > 0 }}{{ (attempt.trend * 100)|round(1) }} pts</div><div class="hint">Change in accuracy per attempt</div></div></div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-7">
+      <div class="nl-card h-100">
+        <h2 class="nl-card-title">Your personalised recommendations</h2>
+        <p class="text-muted-2 small mb-3">Generated from this result by the adaptive engine.</p>
+        {{ rec_list(recs) }}
+        {% if revision %}
+        <div class="disclaimer mt-3 d-flex gap-2 align-items-start"><span class="rec-icon sm">{{ icon('repeat') }}</span><span><b>Revision scheduled for {{ revision.due_date|date }}.</b> {{ revision.reason }} See all reminders on the <a href="{{ url_for('main.revision') }}">Revision page</a>.</span></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="nl-card h-100">
+        {% if attempt.band in ('foundation', 'developing') %}
+          <h2 class="nl-card-title">Foundation recap</h2><p class="text-muted-2 small">A short summary to review before your next attempt.</p>
+          <p class="mb-3">{{ recap }}</p>
+        {% else %}
+          <h2 class="nl-card-title">Advanced challenge exercises</h2><p class="text-muted-2 small">Stretch your understanding beyond the quiz.</p>
+          <ol class="ps-3">{% for c in challenges %}<li class="mb-2">{{ c }}</li>{% endfor %}</ol>
+        {% endif %}
+        <div class="d-grid gap-2 mt-3">
+          <form method="post" action="{{ url_for('main.quiz_start', topic_id=topic.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-success w-100" type="submit">Take the quiz again</button></form>
+          <a class="btn btn-outline-primary" href="{{ url_for('main.topic_page', topic_id=topic.id) }}">Review study notes</a>
+          {% if next_t %}<a class="btn btn-outline-primary" href="{{ url_for('main.topic_page', topic_id=next_t.id) }}">Next topic: {{ next_t.title }}</a>{% endif %}
+          <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Go to dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nl-card mb-4">
+    <h2 class="nl-card-title mb-3">Answer review</h2>
+    {% for a in answers %}
+    <div class="{{ 'mb-4' if not loop.last }}">
+      <div class="d-flex justify-content-between"><span class="q-num">Question {{ loop.index }} · {{ 'Correct' if a.is_correct else 'Incorrect' }}</span>{{ diff_dots(a.difficulty) }}</div>
+      <div class="fw-semibold text-dark my-2">{{ a.text }}</div>
+      {% for opt in a.options %}
+        {% set is_ans = loop.index0 == a.correct_index %}{% set is_sel = loop.index0 == a.selected_index %}
+        <div class="review-opt {{ 'correct' if is_ans else ('wrong' if is_sel else '') }}"><span>{{ opt }}</span>{% if is_ans %}<span class="tag">Correct answer</span>{% elif is_sel %}<span class="tag">Your answer</span>{% endif %}</div>
+      {% endfor %}
+      <div class="explain"><b>Why:</b> {{ a.explanation }}{% if not a.is_correct and a.concept %} <span class="text-muted-2">· Revisit: <i>{{ a.concept }}</i></span>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="NeuroLearn AI">
+  <rect width="48" height="48" rx="12" fill="#0B1F3A"/>
+  <g stroke="#58d6a2" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".95">
+    <path d="M24 25 13 28M24 25 22 12M24 25 35 17M24 25 36 33M24 25 22 37"/>
+    <path d="M13 28 22 12M22 12 35 17M35 17 36 33M36 33 22 37M22 37 13 28" opacity=".55"/>
+  </g>
+  <g fill="#fff"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="12" r="3"/><circle cx="35" cy="17" r="3"/><circle cx="36" cy="33" r="3"/><circle cx="22" cy="37" r="3"/></g>
+  <circle cx="24" cy="25" r="5" fill="#58d6a2"/>
+</svg>

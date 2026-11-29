@@ -1,0 +1,324 @@
+{
+ "slug": "physics",
+ "name": "Physics",
+ "code": "PH",
+ "color": "#7c3aed",
+ "description": "Motion, forces and electric circuits explained with simple calculations.",
+ "topics": [
+  {
+   "slug": "motion-speed",
+   "title": "Motion and Speed",
+   "summary": "Speed, velocity, acceleration and distance–time graphs.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Distance and speed",
+     "body": "Speed tells us how fast an object is moving. Average speed = distance ÷ time. It is measured in metres per second (m/s) or kilometres per hour (km/h).\nA car that travels 150 km in 2 hours has an average speed of 75 km/h."
+    },
+    {
+     "title": "Velocity and acceleration",
+     "body": "Velocity is speed in a given direction, so it is a vector. Acceleration is the rate at which velocity changes: acceleration = change in velocity ÷ time.\nA car that speeds up from 0 to 20 m/s in 5 s has an acceleration of 4 m/s²."
+    },
+    {
+     "title": "Distance–time graphs",
+     "body": "On a distance–time graph, a straight sloping line means constant speed, a flat horizontal line means the object is stationary, and a steeper line means a higher speed. The gradient of the line equals the speed.\nA curved line means the speed is changing."
+    }
+   ],
+   "recap": "Speed = distance ÷ time. Velocity includes direction. Acceleration = change in velocity ÷ time. On a distance–time graph the slope shows speed and a flat line means the object is stopped.",
+   "challenges": [
+    "A cyclist travels 12 km in 30 minutes, rests for 15 minutes, then travels 6 km in 15 minutes. Find the average speed for the whole journey in km/h.",
+    "A train accelerates uniformly from 5 m/s to 25 m/s in 8 s. Calculate its acceleration."
+   ],
+   "questions": [
+    {
+     "q": "What is the formula for average speed?",
+     "options": [
+      "time ÷ distance",
+      "distance ÷ time",
+      "distance × time",
+      "distance − time"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "Average speed = distance ÷ time."
+    },
+    {
+     "q": "A car travels 150 km in 2 hours. What is its average speed?",
+     "options": [
+      "300 km/h",
+      "75 km/h",
+      "150 km/h",
+      "50 km/h"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "150 km ÷ 2 h = 75 km/h."
+    },
+    {
+     "q": "A car speeds up from 0 to 20 m/s in 5 s. What is its acceleration?",
+     "options": [
+      "100 m/s²",
+      "4 m/s²",
+      "25 m/s²",
+      "0.25 m/s²"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Acceleration = 20 ÷ 5 = 4 m/s²."
+    },
+    {
+     "q": "On a distance–time graph, what does a horizontal line show?",
+     "options": [
+      "Constant speed",
+      "Acceleration",
+      "The object is stationary",
+      "Deceleration"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "The distance is not changing, so the object is stationary."
+    },
+    {
+     "q": "What is the main difference between speed and velocity?",
+     "options": [
+      "Velocity has direction; speed does not",
+      "Speed has direction; velocity does not",
+      "They are measured in different units",
+      "There is no difference"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "Velocity is a vector, so it includes direction."
+    },
+    {
+     "q": "A runner covers 400 m in 50 s. How far will she travel in 2 minutes at the same speed?",
+     "options": [
+      "800 m",
+      "960 m",
+      "1000 m",
+      "640 m"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 0,
+     "explanation": "Speed = 400 ÷ 50 = 8 m/s, and 2 minutes is 120 s, so distance = 8 × 120 = 960 m."
+    }
+   ]
+  },
+  {
+   "slug": "newtons-laws",
+   "title": "Newton's Laws of Motion",
+   "summary": "Inertia, F = ma and action–reaction pairs.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "First law",
+     "body": "Newton's first law says that an object stays at rest, or keeps moving at constant velocity, unless a resultant (unbalanced) force acts on it. This property is called inertia.\nIt is why passengers lurch forward when a car brakes suddenly."
+    },
+    {
+     "title": "Second law",
+     "body": "Newton's second law links force, mass and acceleration: force = mass × acceleration (F = ma). Force is measured in newtons (N).\nA 2 kg trolley pushed with a resultant force of 10 N accelerates at 5 m/s². For the same force, a larger mass gives a smaller acceleration."
+    },
+    {
+     "title": "Third law",
+     "body": "Newton's third law states that when object A exerts a force on object B, object B exerts an equal and opposite force on object A. The two forces act on different objects.\nWhen a swimmer pushes the water backwards, the water pushes the swimmer forwards."
+    }
+   ],
+   "recap": "First law: no resultant force means no change in motion (inertia). Second law: F = ma. Third law: forces come in equal and opposite pairs that act on different objects.",
+   "challenges": [
+    "A 1200 kg car accelerates at 2.5 m/s². Calculate the resultant force and explain what happens if the same force acts on a 2400 kg van.",
+    "Explain, using Newton's third law, how a rocket moves forward in space."
+   ],
+   "questions": [
+    {
+     "q": "What is the unit of force?",
+     "options": [
+      "Joule",
+      "Newton",
+      "Watt",
+      "Pascal"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "Force is measured in newtons (N)."
+    },
+    {
+     "q": "Which law says that a moving object keeps moving at constant velocity unless a resultant force acts?",
+     "options": [
+      "First law",
+      "Second law",
+      "Third law",
+      "Law of gravitation"
+     ],
+     "answer": 0,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "That is Newton's first law, also called the law of inertia."
+    },
+    {
+     "q": "A 2 kg trolley is pushed by a resultant force of 10 N. What is its acceleration?",
+     "options": [
+      "20 m/s²",
+      "5 m/s²",
+      "0.2 m/s²",
+      "8 m/s²"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "a = F ÷ m = 10 ÷ 2 = 5 m/s²."
+    },
+    {
+     "q": "Which equation represents Newton's second law?",
+     "options": [
+      "F = m + a",
+      "F = m ÷ a",
+      "F = ma",
+      "F = a ÷ m"
+     ],
+     "answer": 2,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "Force = mass × acceleration."
+    },
+    {
+     "q": "The same force acts on a 2 kg mass and a 4 kg mass. How do their accelerations compare?",
+     "options": [
+      "The 4 kg mass accelerates twice as much",
+      "The 2 kg mass accelerates twice as much",
+      "They accelerate equally",
+      "The 4 kg mass accelerates four times as much"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "a = F ÷ m, so halving the mass doubles the acceleration."
+    },
+    {
+     "q": "A 60 kg skater pushes a 40 kg skater on smooth ice. Which statement is correct?",
+     "options": [
+      "Both skaters experience forces of equal size",
+      "The heavier skater experiences a bigger force",
+      "Only the lighter skater experiences a force",
+      "No force acts on the heavier skater"
+     ],
+     "answer": 0,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "By Newton's third law the forces are equal and opposite (the accelerations differ because the masses differ)."
+    }
+   ]
+  },
+  {
+   "slug": "electric-circuits",
+   "title": "Electric Circuits",
+   "summary": "Current, voltage, resistance and Ohm's law.",
+   "minutes": 10,
+   "blocks": [
+    {
+     "title": "Current, voltage and resistance",
+     "body": "Electric current is the flow of charge and is measured in amperes (A). Voltage (potential difference) is the energy given to each unit of charge by the supply, measured in volts (V).\nResistance is how much a component opposes the current, measured in ohms (Ω)."
+    },
+    {
+     "title": "Ohm's law",
+     "body": "For many components, voltage = current × resistance (V = IR). A 12 V battery connected to a 4 Ω resistor drives a current of I = V ÷ R = 3 A.\nIncreasing the resistance while keeping the voltage the same reduces the current."
+    },
+    {
+     "title": "Series and parallel circuits",
+     "body": "In a series circuit, components are connected in one loop. The same current flows through each, and the voltages add up to the supply voltage.\nIn a parallel circuit, components are on separate branches. Each branch has the same voltage as the supply, and the currents in the branches add up. If one lamp fails in a series circuit, all the lamps go out."
+    }
+   ],
+   "recap": "Current (A) is the flow of charge, voltage (V) pushes it and resistance (Ω) opposes it. V = IR. Series: same current, voltages add. Parallel: same voltage, currents add.",
+   "challenges": [
+    "Two 6 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit and the voltage across each resistor.",
+    "Explain why household lamps are wired in parallel rather than in series."
+   ],
+   "questions": [
+    {
+     "q": "What is the unit of electric current?",
+     "options": [
+      "Volt",
+      "Ohm",
+      "Ampere",
+      "Watt"
+     ],
+     "answer": 2,
+     "difficulty": 1,
+     "concept": 0,
+     "explanation": "Current is measured in amperes (amps)."
+    },
+    {
+     "q": "Which equation is Ohm's law?",
+     "options": [
+      "V = I + R",
+      "V = IR",
+      "V = I ÷ R",
+      "V = R − I"
+     ],
+     "answer": 1,
+     "difficulty": 1,
+     "concept": 1,
+     "explanation": "Voltage = current × resistance."
+    },
+    {
+     "q": "A 12 V battery is connected to a 4 Ω resistor. What current flows?",
+     "options": [
+      "48 A",
+      "3 A",
+      "8 A",
+      "0.33 A"
+     ],
+     "answer": 1,
+     "difficulty": 2,
+     "concept": 1,
+     "explanation": "I = V ÷ R = 12 ÷ 4 = 3 A."
+    },
+    {
+     "q": "What happens in a series circuit when one lamp fails?",
+     "options": [
+      "All the lamps go out",
+      "The other lamps get brighter",
+      "Only that lamp goes out",
+      "The battery recharges"
+     ],
+     "answer": 0,
+     "difficulty": 2,
+     "concept": 2,
+     "explanation": "A series circuit is a single loop, so a break stops the current everywhere."
+    },
+    {
+     "q": "Two identical 6 Ω resistors are in series across a 12 V battery. What is the voltage across each resistor?",
+     "options": [
+      "12 V",
+      "6 V",
+      "3 V",
+      "2 V"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 2,
+     "explanation": "In series the voltage is shared equally between identical resistors: 12 ÷ 2 = 6 V."
+    },
+    {
+     "q": "A resistor's resistance is doubled while the voltage stays the same. What happens to the current?",
+     "options": [
+      "It doubles",
+      "It halves",
+      "It stays the same",
+      "It quadruples"
+     ],
+     "answer": 1,
+     "difficulty": 3,
+     "concept": 1,
+     "explanation": "I = V ÷ R, so doubling R halves I."
+    }
+   ]
+  }
+ ]
+}

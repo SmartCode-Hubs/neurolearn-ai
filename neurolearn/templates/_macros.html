@@ -1,0 +1,54 @@
+{% macro icon(name) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'book' %}<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>
+{%- elif name == 'target' %}<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>
+{%- elif name == 'chart' %}<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+{%- elif name == 'clock' %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+{%- elif name == 'trophy' %}<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>
+{%- elif name == 'spark' %}<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>
+{%- elif name == 'repeat' %}<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>
+{%- elif name == 'check' %}<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>
+{%- elif name == 'alert' %}<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>
+{%- elif name == 'arrow' %}<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif name == 'layers' %}<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>
+{%- elif name == 'network' %}<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3.2 3.2M17 7l-3.2 3.2M7 17l3.2-3.2M17 17l-3.2-3.2"/>
+{%- elif name == 'shield' %}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro band_badge(band) -%}
+{%- set labels = {'foundation':'Needs foundation','developing':'Developing','proficient':'Proficient','mastered':'Mastered'} -%}
+{%- if band %}<span class="band-badge band-{{ band }}">{{ labels[band] }}</span>{% else %}<span class="band-badge band-none">Not started</span>{% endif %}
+{%- endmacro %}
+
+{% macro subject_chip(code) -%}<span class="subj-chip subj-{{ code|lower }}">{{ code }}</span>{%- endmacro %}
+
+{% macro progress(value, band='navy') -%}
+<div class="nl-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ value|round|int }}"><div class="nl-progress-bar band-{{ band or 'navy' }}" data-width="{{ value }}"></div></div>
+{%- endmacro %}
+
+{% macro ring(value, band='proficient', small=False) -%}
+<div class="nl-ring band-{{ band }}{% if small %} sm{% endif %}" data-pct="{{ value }}" role="img" aria-label="{{ value|round|int }} percent"><span>{{ value|round|int }}%</span></div>
+{%- endmacro %}
+
+{% macro rec_icon(kind) -%}
+{%- set m = {'foundation':'book','practice':'target','advanced':'trophy','next_topic':'arrow','revision':'repeat','warning':'alert','encouragement':'spark','routine':'clock'} -%}
+{{ icon(m.get(kind, 'spark')) }}
+{%- endmacro %}
+
+{% macro diff_dots(level) -%}
+<span class="diff-dot" title="{{ ['','Easy','Medium','Hard'][level] }}"><i class="{{ 'on' if level >= 1 }}"></i><i class="{{ 'on' if level >= 2 }}"></i><i class="{{ 'on' if level >= 3 }}"></i></span>
+{%- endmacro %}
+
+{% macro rec_list(recs, show_topic=False) -%}
+{%- for r in recs %}
+<div class="rec k-{{ r.kind }}">
+  <div class="rec-icon">{{ rec_icon(r.kind) }}</div>
+  <div>
+    {% if show_topic %}<div class="rec-topic">{{ r.topic_title }}</div>{% endif %}
+    <div class="rec-title">{{ r.title }}</div>
+    <p class="rec-detail">{{ r.detail }}</p>
+  </div>
+</div>
+{%- endfor %}
+{%- endmacro %}

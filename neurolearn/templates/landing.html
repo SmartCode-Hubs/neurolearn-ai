@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, subject_chip %}
+{% block title %}Adaptive learning inspired by neuroscience{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="hero-tag">{{ icon('network') }} NeuroTech with the North 2026 · BDTG FutureLab</span>
+        <h1 class="mt-4">Learning that adapts to <em>how you actually learn.</em></h1>
+        <p class="lead mt-3">NeuroLearn AI studies your real quiz results, works out your mastery of every topic and builds a personal plan of study, practice and revision, one topic at a time.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% if current_user %}
+            <a class="btn btn-success btn-lg" href="{{ url_for('main.dashboard') }}">Go to my dashboard</a>
+          {% else %}
+            <a class="btn btn-success btn-lg" href="{{ url_for('auth.register') }}">Start learning free</a>
+            <a class="btn btn-light-outline btn-lg" href="{{ url_for('auth.login') }}">Sign in</a>
+          {% endif %}
+        </div>
+        <div class="row g-4 mt-4 pt-2">
+          <div class="col-6 col-sm-3"><div class="hero-stat"><b>{{ stats.subjects }}</b><span>Subjects</span></div></div>
+          <div class="col-6 col-sm-3"><div class="hero-stat"><b>{{ stats.topics }}</b><span>Topics</span></div></div>
+          <div class="col-6 col-sm-3"><div class="hero-stat"><b>{{ stats.materials }}</b><span>Study sections</span></div></div>
+          <div class="col-6 col-sm-3"><div class="hero-stat"><b>{{ stats.questions }}</b><span>Quiz questions</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="model-card">
+          <div class="small-caps mb-1">The adaptive model</div>
+          <h5 class="mb-3">Four signals build your mastery score</h5>
+          <div class="model-row"><span class="model-dot">{{ icon('target') }}</span><div><b>Recent accuracy</b><div class="hint">Newest attempts count most</div></div><span class="w">60% of base</span></div>
+          <div class="model-row"><span class="model-dot">{{ icon('layers') }}</span><div><b>Historical accuracy</b><div class="hint">Your long-term average</div></div><span class="w">40% of base</span></div>
+          <div class="model-row"><span class="model-dot">{{ icon('shield') }}</span><div><b>Consistency</b><div class="hint">Steady results score higher</div></div><span class="w">up to −10%</span></div>
+          <div class="model-row"><span class="model-dot">{{ icon('chart') }}</span><div><b>Improvement trend</b><div class="hint">Rising or falling scores</div></div><span class="w">±5 points</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="text-center mb-5"><div class="small-caps">How it works</div><h2 class="mt-1">From study to personal plan in four steps</h2></div>
+    <div class="row g-4">
+      {% for n, t, d in [(1,'Study','Short, clear lessons for every topic, with a simple recap when you need it.'),(2,'Quiz','Interactive quizzes whose difficulty mix matches your current level.'),(3,'Analyse','Scores, mastery and retention are calculated from your real answers.'),(4,'Adapt','Get recommendations, challenge exercises and revision reminders that change as you improve.')] %}
+      <div class="col-md-6 col-lg-3"><div class="nl-card h-100"><div class="step-num">{{ n }}</div><h5>{{ t }}</h5><p class="text-muted-2 mb-0">{{ d }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="small-caps">Neuroscience-inspired</div>
+        <h2 class="mt-1">Built on how memory and learning work</h2>
+        <p class="text-muted-2 mt-3">NeuroLearn AI applies well-established learning-science ideas in a transparent, rule-based algorithm. It is not a trained machine-learning model.</p>
+        <p class="disclaimer mb-0">NeuroLearn AI is an educational tool. It does not measure brain activity or diagnose any neurological or learning condition.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {% for ic, t, d in [('target','Retrieval practice','Answering quiz questions strengthens recall more than re-reading alone.'),('repeat','Spaced revision','Reminders are scheduled from your mastery so you revise before knowledge fades.'),('layers','Adaptive difficulty','Easy, medium and hard questions are mixed to suit your current level.'),('check','Immediate feedback','Every answer comes with an explanation and a pointer to the part to revisit.')] %}
+          <div class="col-sm-6"><div class="nl-card h-100"><div class="feature-icon">{{ icon(ic) }}</div><h6 class="fw-bold">{{ t }}</h6><p class="text-muted-2 small mb-0">{{ d }}</p></div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5"><div class="small-caps">Curriculum</div><h2 class="mt-1">Four subjects ready to explore</h2></div>
+    <div class="row g-4">
+      {% for s in subjects %}
+      <div class="col-sm-6 col-lg-3"><div class="nl-card h-100"><div class="mb-3">{{ subject_chip(s.code) }}</div><h5>{{ s.name }}</h5><p class="text-muted-2 small mb-0">{{ s.description }}</p></div></div>
+      {% endfor %}
+    </div>
+    <div class="cta-band mt-5 text-center">
+      <h2>Ready to see your own mastery map?</h2>
+      <p class="mb-4 cta-sub">Create a free student account and take your first quiz in minutes.</p>
+      <a class="btn btn-success btn-lg" href="{{ url_for('auth.register') if not current_user else url_for('main.subjects') }}">{{ 'Choose a subject' if current_user else 'Create my account' }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

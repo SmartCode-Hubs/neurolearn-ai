@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, ring, band_badge, progress, rec_list %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set s = data.summary %}
+<div class="container page-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+  <div><h1>Hello, {{ current_user['name'].split()[0] }}</h1><p class="text-muted-2 mt-2 mb-0">Here is your learning progress, calculated from your real quiz results.</p></div>
+  <a class="btn btn-success" href="{{ url_for('main.subjects') }}">Continue learning</a>
+</div>
+<div class="container">
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="nl-card stat-card"><div class="stat-icon">{{ icon('target') }}</div><div><div class="stat-value">{{ s.overall_mastery|round|int }}%</div><div class="stat-label">Overall mastery</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="nl-card stat-card"><div class="stat-icon">{{ icon('check') }}</div><div><div class="stat-value">{{ s.quizzes_completed }}</div><div class="stat-label">Quizzes completed</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="nl-card stat-card"><div class="stat-icon">{{ icon('layers') }}</div><div><div class="stat-value">{{ s.topics_attempted }}<span class="fs-6 text-muted-2"> / {{ s.topics_total }}</span></div><div class="stat-label">Topics attempted</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="nl-card stat-card"><div class="stat-icon">{{ icon('repeat') }}</div><div><div class="stat-value">{{ s.revisions_due }}</div><div class="stat-label">Revisions due now</div></div></div></div>
+  </div>
+
+  {% if not data.attempts %}
+  <div class="nl-card mb-4">
+    <div class="empty">
+      {{ icon('book') }}
+      <h2 class="h5">Your dashboard will come alive after your first quiz</h2>
+      <p class="mb-3">Study a topic, take its quiz and NeuroLearn AI will calculate your mastery and build your plan.</p>
+      {% if suggested %}<a class="btn btn-success" href="{{ url_for('main.topic_page', topic_id=suggested.id) }}">Start with {{ suggested.title }}</a>{% else %}<a class="btn btn-success" href="{{ url_for('main.subjects') }}">Choose a subject</a>{% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="row g-4 mb-4">
+    <div class="col-lg-7">
+      <div class="nl-card mb-4">
+        <h2 class="nl-card-title">Mastery by topic</h2><p class="text-muted-2 small">Bar colour shows your band: red needs foundation, amber developing, green proficient, teal mastered.</p>
+        <div class="chart-box dash"><canvas data-chart="masteryTopics" aria-label="Bar chart of mastery by topic" role="img"></canvas></div>
+      </div>
+      <div class="nl-card">
+        <h2 class="nl-card-title">Quiz accuracy and mastery over time</h2><p class="text-muted-2 small">Each point is one completed quiz.</p>
+        <div class="chart-box dash"><canvas data-chart="attemptTrend" aria-label="Line chart of quiz accuracy and mastery over time" role="img"></canvas></div>
+      </div>
+      <div class="nl-card mt-4">
+        <h2 class="nl-card-title mb-3">Recent quizzes</h2>
+        {% for a in recent %}
+        <a class="d-flex justify-content-between align-items-center text-decoration-none py-2 {{ 'border-bottom' if not loop.last }}" href="{{ url_for('main.results', attempt_id=a.attempt_id) }}">
+          <div><div class="fw-semibold text-dark">{{ a.topic }}</div><div class="small text-muted-2">{{ a.completed_at|dt }}</div></div>
+          <div class="text-end"><div class="fw-bold text-dark">{{ a.correct }}/{{ a.total }}</div>{{ band_badge(a.band) }}</div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="nl-card mb-4">
+        <h2 class="nl-card-title">Recommended for you</h2><p class="text-muted-2 small mb-3">Based on your latest results.</p>
+        {{ rec_list(recs[:4], show_topic=True) }}
+        {% if recs|length > 4 %}<a class="small fw-semibold" href="{{ url_for('main.revision') }}">See all recommendations →</a>{% endif %}
+      </div>
+      <div class="nl-card">
+        <h2 class="nl-card-title">Upcoming revision</h2>
+        {% for v in revisions %}
+        <div class="d-flex justify-content-between align-items-center py-2 {{ 'border-bottom' if not loop.last }}">
+          <div><div class="fw-semibold text-dark">{{ v.topic_title }}</div><div class="small text-muted-2">Due {{ v.due_date|date }}</div></div>
+          {% if v.due_date <= today %}<span class="band-badge band-developing">Due now</span>{% else %}<span class="band-badge band-none">Scheduled</span>{% endif %}
+        </div>
+        {% endfor %}
+        <a class="small fw-semibold d-inline-block mt-2" href="{{ url_for('main.revision') }}">Open revision plan →</a>
+      </div>
+    </div>
+  </div>
+  {% if weakest and weakest.band in ('foundation', 'developing') %}
+  <div class="nl-card mb-4"><div class="d-flex gap-3 align-items-center"><div class="rec-icon">{{ icon('target') }}</div><div class="flex-grow-1"><div class="fw-bold text-dark">Focus area: {{ weakest.topic }}</div><div class="text-muted-2 small">Your lowest mastery is {{ weakest.mastery|round|int }}% ({{ weakest.band_label }}).</div></div><a class="btn btn-outline-primary" href="{{ url_for('main.topic_page', topic_id=weakest.topic_id) }}">Study now</a></div></div>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+{% block vendor_scripts %}{% if data.attempts %}<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if data.attempts %}<script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endif %}{% endblock %}

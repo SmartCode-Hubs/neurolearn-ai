@@ -1,0 +1,18 @@
+====================================================================================================
+SCENARIO 1: one quiz, different scores (Mathematics - Percentages and Ratios, 5 questions)
+====================================================================================================
+Score   Mastery   Band          Revise in  Top recommendation
+0/5 0%  0.0       foundation    1 d        Rebuild the foundations of Percentages and Ratios
+2/5 40% 38.0      foundation    1 d        Rebuild the foundations of Percentages and Ratios
+3/5 60% 57.0      developing    3 d        Practise the weak spots in Percentages and Ratios
+4/5 80% 76.0      proficient    7 d        Try the advanced challenge exercises
+5/5 100%95.0      mastered      14 d       Move on to Solving Linear Equations
+
+====================================================================================================
+SCENARIO 2: several quizzes on the same topic (history, consistency and trend)
+====================================================================================================
+Student pattern Quiz scores     Mastery  Band        Consistency  Trend   Extra signal
+Improving       2/3/4/5         82.1     proficient  1.00         0.20    Your scores are improving
+Declining       5/4/3/2         57.9     developing  1.00         -0.20   Your recent scores are going down
+Inconsistent    5/1/5/1         43.6     foundation  0.00         -0.16   Your recent scores are going down, Aim for steadier results
+Steady high     4/4/4/4         80.0     proficient  1.00         0.00    -

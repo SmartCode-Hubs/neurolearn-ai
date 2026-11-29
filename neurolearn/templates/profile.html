@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="container page-head"><h1>Your profile</h1></div>
+<div class="container">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="nl-card text-center">
+        <div class="avatar avatar-lg mx-auto mb-3">{{ current_user['name'][0]|upper }}</div>
+        <h2 class="h5 mb-0">{{ current_user['name'] }}</h2>
+        <p class="text-muted-2 mb-3">{{ current_user['email'] }}</p>
+        <div class="small text-muted-2">Member since {{ current_user['created_at']|date }}</div>
+        <hr>
+        <div class="row text-center">
+          <div class="col-4"><div class="fw-bold fs-5 text-dark">{{ data.summary.quizzes_completed }}</div><div class="small text-muted-2">Quizzes</div></div>
+          <div class="col-4"><div class="fw-bold fs-5 text-dark">{{ data.summary.topics_studied }}</div><div class="small text-muted-2">Studied</div></div>
+          <div class="col-4"><div class="fw-bold fs-5 text-dark">{{ data.summary.overall_mastery|round|int }}%</div><div class="small text-muted-2">Mastery</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="nl-card mb-4">
+        <h2 class="nl-card-title mb-3">Account details</h2>
+        <form method="post" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update_name">
+          <div class="mb-3"><label class="form-label" for="name">Full name</label>
+            <input class="form-control {{ 'is-invalid' if errors.name }}" id="name" name="name" value="{{ current_user['name'] }}" maxlength="60" required>
+            {% if errors.name %}<div class="invalid-text">{{ errors.name }}</div>{% endif %}</div>
+          <button class="btn btn-primary" type="submit">Save name</button>
+        </form>
+      </div>
+      <div class="nl-card">
+        <h2 class="nl-card-title mb-3">Change password</h2>
+        <form method="post" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="change_password">
+          <div class="mb-3"><label class="form-label" for="current_password">Current password</label><input class="form-control {{ 'is-invalid' if errors.current_password }}" id="current_password" type="password" name="current_password" autocomplete="current-password" required>{% if errors.current_password %}<div class="invalid-text">{{ errors.current_password }}</div>{% endif %}</div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6"><label class="form-label" for="new_password">New password</label><input class="form-control {{ 'is-invalid' if errors.new_password }}" id="new_password" type="password" name="new_password" autocomplete="new-password" required>{% if errors.new_password %}<div class="invalid-text">{{ errors.new_password }}</div>{% endif %}</div>
+            <div class="col-md-6"><label class="form-label" for="confirm_password">Confirm new password</label><input class="form-control {{ 'is-invalid' if errors.confirm_password }}" id="confirm_password" type="password" name="confirm_password" autocomplete="new-password" required>{% if errors.confirm_password %}<div class="invalid-text">{{ errors.confirm_password }}</div>{% endif %}</div>
+          </div>
+          <button class="btn btn-primary" type="submit">Update password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

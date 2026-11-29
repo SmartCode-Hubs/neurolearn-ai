@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="container page-head"><h1>About NeuroLearn AI</h1><p class="text-muted-2 mt-2 mb-0">An adaptive learning platform inspired by neuroscience, built by BDTG FutureLab.</p></div>
+<div class="container pb-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="nl-card mb-4">
+        <h5>The problem</h5>
+        <p class="text-muted-2">Students learn at different speeds, yet many learning tools give everyone the same content in the same order. Some students need more explanation and revision; others need harder challenges.</p>
+        <h5>Our solution</h5>
+        <p class="text-muted-2 mb-0">NeuroLearn AI analyses a student's actual quiz performance, calculates topic mastery, and recommends the next best learning activity. It combines recent accuracy, long-term accuracy, consistency and improvement trend in an explainable mathematical model, then schedules revision using a forgetting-curve estimate.</p>
+      </div>
+      <div class="nl-card">
+        <h5>What NeuroLearn AI is not</h5>
+        <p class="text-muted-2 mb-0">It is rule-based adaptive intelligence, not a trained machine-learning model, and it makes no claim to measure brain activity or to diagnose neurological or learning conditions. "Neuroscience-inspired" refers to learning and memory principles such as retrieval practice, spaced repetition and the forgetting curve.</p>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="nl-card">
+        <div class="small-caps mb-2">Team BDTG FutureLab</div>
+        <ul class="list-unstyled mb-3">
+          <li class="mb-2"><b>Mohammed Ibrahim Musa</b><br><span class="text-muted-2 small">Team leader</span></li>
+          <li class="mb-2"><b>Iliyas Usman</b><br><span class="text-muted-2 small">Team member</span></li>
+          <li class="mb-2"><b>Atiku Haruna</b><br><span class="text-muted-2 small">Team member</span></li>
+        </ul>
+        <div class="small-caps mb-1">Supervisor</div><b>Dr Abel Shaba Idris</b>
+        <hr><div class="small-caps mb-1">Hackathon</div><span class="small">National Neuroscience Technology and Mathematical Modelling Hackathon – NeuroTech with the North 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

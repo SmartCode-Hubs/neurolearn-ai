@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import diff_dots %}
+{% block title %}Quiz: {{ topic.title }}{% endblock %}
+{% block content %}
+<div class="quiz-top">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div><div class="small-caps">{{ topic.subject_name }}</div><div class="fw-bold text-dark">{{ topic.title }} quiz</div></div>
+      <div class="text-end small fw-semibold text-dark" id="answered-count" aria-live="polite">0 of {{ questions|length }} answered</div>
+    </div>
+    <div class="nl-progress"><div class="nl-progress-bar" id="quiz-progress"></div></div>
+  </div>
+</div>
+<div class="container py-4 quiz-wrap">
+  <form method="post" action="{{ url_for('main.quiz_submit', attempt_id=attempt.id) }}" id="quiz-form" data-total="{{ questions|length }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for q in questions %}
+    <div class="nl-card q-card" role="group" aria-labelledby="qt{{ q.id }}">
+      <div class="d-flex justify-content-between"><span class="q-num">Question {{ loop.index }} of {{ questions|length }}</span>{{ diff_dots(q.difficulty) }}</div>
+      <div class="q-text" id="qt{{ q.id }}">{{ q.text }}</div>
+      {% for idx, text in q.options %}
+      <label class="opt"><input type="radio" name="q{{ q.id }}" value="{{ idx }}" required><span class="letter">{{ 'ABCD'[loop.index0] }}</span><span>{{ text }}</span></label>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+      <button class="btn btn-success btn-lg px-4" id="quiz-submit" type="submit" disabled>Submit answers</button>
+      <button class="btn btn-outline-primary" type="submit" formaction="{{ url_for('main.quiz_restart', attempt_id=attempt.id) }}" formnovalidate>Start a fresh quiz</button>
+    </div>
+    <p class="hint mt-3">Answer every question to enable submission. Your score, mastery and recommendations are calculated as soon as you submit.</p>
+  </form>
+</div>
+{% endblock %}

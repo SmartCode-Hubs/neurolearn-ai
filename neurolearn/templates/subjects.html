@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import subject_chip, progress %}
+{% block title %}Choose a subject{% endblock %}
+{% block content %}
+<div class="container page-head"><h1>Choose a subject</h1><p class="text-muted-2 mt-2 mb-0">Pick a subject, study a topic, then take a quiz to see your mastery.</p></div>
+<div class="container">
+  <div class="row g-4">
+    {% for s in subjects %}
+    <div class="col-md-6">
+      <a class="nl-card subject-card" href="{{ url_for('main.subject_detail', slug=s.slug) }}">
+        <div class="d-flex align-items-center gap-3">{{ subject_chip(s.code) }}<div><h5 class="mb-0">{{ s.name }}</h5><div class="text-muted-2 small">{{ s.topic_count }} topics</div></div></div>
+        <p class="text-muted-2 mb-0">{{ s.description }}</p>
+        <div class="mt-auto">
+          <div class="d-flex justify-content-between small mb-1"><span class="text-muted-2">{{ s.attempted }} of {{ s.topic_count }} topics attempted</span><b>{{ (s.avg_mastery or 0)|round|int }}% mastery</b></div>
+          {{ progress(s.avg_mastery or 0, 'navy') }}
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

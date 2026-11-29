@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, band_badge, progress %}
+{% block title %}Learning analytics{% endblock %}
+{% block content %}
+{% set s = data.summary %}
+<div class="container page-head"><h1>Learning analytics</h1><p class="text-muted-2 mt-2 mb-0">Every chart and number here is calculated from your stored quiz attempts.</p></div>
+<div class="container">
+  {% if not data.attempts %}
+  <div class="nl-card"><div class="empty">{{ icon('chart') }}<h2 class="h5">No analytics yet</h2><p class="mb-3">Complete a quiz and your analytics will appear here.</p><a class="btn btn-success" href="{{ url_for('main.subjects') }}">Choose a subject</a></div></div>
+  {% else %}
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="nl-card"><div class="stat-label">Overall mastery</div><div class="stat-value">{{ s.overall_mastery|round|int }}%</div></div></div>
+    <div class="col-6 col-lg-3"><div class="nl-card"><div class="stat-label">Average quiz accuracy</div><div class="stat-value">{{ s.average_accuracy|round|int }}%</div></div></div>
+    <div class="col-6 col-lg-3"><div class="nl-card"><div class="stat-label">Quizzes completed</div><div class="stat-value">{{ s.quizzes_completed }}</div></div></div>
+    <div class="col-6 col-lg-3"><div class="nl-card"><div class="stat-label">Topics studied</div><div class="stat-value">{{ s.topics_studied }}<span class="fs-6 text-muted-2"> / {{ s.topics_total }}</span></div></div></div>
+  </div>
+  <div class="row g-4 mb-4">
+    <div class="col-lg-7"><div class="nl-card h-100"><h2 class="nl-card-title">Accuracy and mastery trend</h2><p class="text-muted-2 small">Quiz accuracy compared with topic mastery after each quiz.</p><div class="chart-box"><canvas data-chart="attemptTrend" role="img" aria-label="Accuracy and mastery trend"></canvas></div></div></div>
+    <div class="col-lg-5"><div class="nl-card h-100"><h2 class="nl-card-title">Mastery by topic</h2><p class="text-muted-2 small">Current mastery in every topic you have attempted.</p><div class="chart-box"><canvas data-chart="masteryTopics" data-horizontal="1" role="img" aria-label="Mastery by topic"></canvas></div></div></div>
+  </div>
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4"><div class="nl-card h-100"><h2 class="nl-card-title">Subject mastery</h2><p class="text-muted-2 small">Average across attempted topics.</p><div class="chart-box"><canvas data-chart="subjectMastery" data-horizontal="1" role="img" aria-label="Subject mastery"></canvas></div></div></div>
+    <div class="col-lg-4"><div class="nl-card h-100"><h2 class="nl-card-title">Accuracy by difficulty</h2><p class="text-muted-2 small">How you perform on easy, medium and hard questions.</p><div class="chart-box"><canvas data-chart="difficulty" role="img" aria-label="Accuracy by difficulty"></canvas></div></div></div>
+    <div class="col-lg-4"><div class="nl-card h-100"><h2 class="nl-card-title">Estimated memory retention</h2><p class="text-muted-2 small">Forgetting-curve estimate for each topic right now (a model estimate, not a measurement).</p><div class="chart-box"><canvas data-chart="retention" role="img" aria-label="Estimated retention"></canvas></div></div></div>
+  </div>
+  <div class="nl-card flush mb-4">
+    <div class="p-4 pb-2"><h2 class="nl-card-title">Mastery breakdown</h2><p class="text-muted-2 small mb-0">The components behind each topic's mastery score.</p></div>
+    <div class="table-responsive">
+      <table class="nl-table">
+        <thead><tr><th>Topic</th><th>Quizzes</th><th>Recent</th><th>Historical</th><th>Consistency</th><th>Trend (pts / quiz)</th><th>Mastery</th><th>Band</th><th>Retention</th></tr></thead>
+        <tbody>
+        {% for t in data.topics %}
+        <tr><td><b class="text-dark">{{ t.topic }}</b><div class="small text-muted-2">{{ t.subject }}</div></td><td>{{ t.attempts }}</td><td>{{ t.recent|round|int }}%</td><td>{{ t.historical|round|int }}%</td><td>{{ t.consistency|round|int }}%</td><td>{{ '+' if t.trend > 0 }}{{ (t.trend * 100)|round(1) }}</td><td><b>{{ t.mastery|round|int }}%</b></td><td>{{ band_badge(t.band) }}</td><td>{{ t.retention|round|int }}%</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block vendor_scripts %}{% if data.attempts %}<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if data.attempts %}<script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endif %}{% endblock %}
